@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Jhajhra — Data Analyst</title>
+<meta name="description" content="Portfolio of Aditya Jhajhra, Data Analyst — BI dashboards, analytics diagnostics, and data pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F8F9FB;
+    --paper-raised:#FFFFFF;
+    --ink:#14161C;
+    --ink-soft:#5B5F6B;
+    --line:#E4E6EC;
+    --indigo:#3654FF;
+    --indigo-soft:#EEF0FF;
+    --teal:#00B0A2;
+    --teal-soft:#E4F7F5;
+    --amber:#E08E00;
+    --amber-soft:#FFF3DE;
+    --radius:14px;
+    --maxw:1120px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk',sans-serif;
+    margin:0;
+    letter-spacing:-0.02em;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{padding:88px 0;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--indigo);
+    font-weight:600;
+    margin-bottom:14px;
+    display:block;
+  }
+  :focus-visible{outline:2px solid var(--indigo);outline-offset:3px;border-radius:4px;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(248,249,251,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:68px;
+  }
+  .logo{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;
+  }
+  .logo .mark{
+    width:32px;height:32px;border-radius:9px;
+    background:linear-gradient(135deg,var(--indigo),#5B72FF);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;
+  }
+  nav ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;}
+  nav ul a{font-size:14.5px;font-weight:500;color:var(--ink-soft);transition:color .15s;}
+  nav ul a:hover{color:var(--ink);}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:14px;
+    padding:9px 18px;border-radius:999px;
+    background:var(--ink);color:#fff;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .15s ease, box-shadow .15s ease;
+    border:1px solid var(--ink);
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(20,22,28,0.18);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--ink);box-shadow:none;}
+  .navlinks-mobile{display:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:76px 0 40px;}
+  .hero-grid{
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;
+  }
+  .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;line-height:1.06;}
+  .hero .role{
+    display:block;margin-top:14px;font-size:clamp(18px,2.1vw,22px);
+    color:var(--indigo);font-weight:600;font-family:'Space Grotesk',sans-serif;
+  }
+  .hero p.sub{
+    margin-top:20px;font-size:16.5px;color:var(--ink-soft);max-width:52ch;
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+
+  .kpi-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 1px 2px rgba(20,22,28,0.04);
+  }
+  .kpi-card .kpi-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .kpi-card .kpi-head span.title{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+  }
+  .kpi-dots{display:flex;gap:5px;}
+  .kpi-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block;}
+  .kpi-dots i:nth-child(1){background:#FF6B57;}
+  .kpi-dots i:nth-child(2){background:#FFC24B;}
+  .kpi-dots i:nth-child(3){background:#3FCF8E;}
+  .kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .kpi-tile{
+    background:var(--paper);border:1px solid var(--line);border-radius:10px;
+    padding:16px 14px;
+  }
+  .kpi-tile .num{
+    font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:600;color:var(--ink);
+  }
+  .kpi-tile .label{font-size:12.5px;color:var(--ink-soft);margin-top:4px;line-height:1.35;}
+
+  .tool-strip{
+    margin-top:56px;padding-top:28px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  }
+  .tool-strip .label{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+    text-transform:uppercase;letter-spacing:0.1em;margin-right:6px;
+  }
+  .chip{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;
+    padding:6px 12px;border-radius:999px;
+    background:var(--paper-raised);border:1px solid var(--line);color:var(--ink-soft);
+  }
+
+  /* ---------- Section headers ---------- */
+  .sec-head{max-width:60ch;margin-bottom:48px;}
+  .sec-head h2{font-size:clamp(26px,3vw,34px);font-weight:700;}
+
+  /* ---------- Projects ---------- */
+  .project-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    opacity:0;transform:translateY(16px);
+    transition:opacity .5s ease, transform .5s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .card.in{opacity:1;transform:translateY(0);}
+  .card:hover{box-shadow:0 12px 28px rgba(20,22,28,0.08);border-color:#D6D9E2;}
+  .card-bar{height:5px;width:100%;}
+  .card-bar.indigo{background:var(--indigo);}
+  .card-bar.teal{background:var(--teal);}
+  .card-bar.amber{background:var(--amber);}
+  .card-body{padding:24px;display:flex;flex-direction:column;gap:16px;flex:1;}
+  .tag{
+    align-self:flex-start;
+    font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.08em;
+    padding:4px 10px;border-radius:6px;
+  }
+  .tag.indigo{background:var(--indigo-soft);color:var(--indigo);}
+  .tag.teal{background:var(--teal-soft);color:var(--teal);}
+  .tag.amber{background:var(--amber-soft);color:var(--amber);}
+  .card-body h3{font-size:19px;font-weight:700;}
+  .card-body p.desc{font-size:14.5px;color:var(--ink-soft);}
+  .card-stats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .card-stats li{
+    display:flex;gap:8px;align-items:baseline;
+    font-size:13px;color:var(--ink-soft);
+  }
+  .card-stats li::before{
+    content:"";width:5px;height:5px;border-radius:50%;background:var(--line);
+    margin-top:6px;flex-shrink:0;
+  }
+  .card-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;}
+  .card-links{
+    display:flex;gap:16px;padding:16px 24px;border-top:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;
+  }
+  .card-links a{display:flex;align-items:center;gap:6px;color:var(--ink-soft);transition:color .15s;}
+  .card-links a:hover{color:var(--indigo);}
+
+  .earlier-note{
+    margin-top:22px;font-size:13.5px;color:var(--ink-soft);
+    padding:16px 20px;border:1px dashed var(--line);border-radius:10px;
+  }
+  .earlier-note strong{color:var(--ink);}
+
+  /* ---------- Skills ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .skill-group{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;
+  }
+  .skill-group .g-title{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;text-transform:uppercase;
+    letter-spacing:0.08em;color:var(--ink-soft);margin-bottom:14px;display:block;
+  }
+  .skill-group .chip{margin:0 6px 8px 0;display:inline-block;}
+
+  /* ---------- Experience ---------- */
+  .timeline{border-left:2px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:36px;max-width:64ch;}
+  .tl-item{position:relative;}
+  .tl-item::before{
+    content:"";position:absolute;left:-33.5px;top:4px;
+    width:9px;height:9px;border-radius:50%;background:var(--indigo);
+    border:3px solid var(--paper);
+  }
+  .tl-item .tl-org{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;}
+  .tl-item .tl-role{color:var(--indigo);font-weight:600;font-size:14px;margin-top:2px;}
+  .tl-item p{margin:8px 0 0;color:var(--ink-soft);font-size:14.5px;}
+
+  /* ---------- Contact / Footer ---------- */
+  .contact-card{
+    background:var(--ink);color:#fff;border-radius:20px;
+    padding:56px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;
+  }
+  .contact-card h2{color:#fff;font-size:clamp(24px,3vw,32px);}
+  .contact-card p{color:#B8BAC4;margin-top:10px;font-size:15px;max-width:44ch;}
+  .contact-links{display:flex;gap:12px;flex-wrap:wrap;}
+  .contact-links a{
+    display:flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+    padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;
+    transition:background .15s;
+  }
+  .contact-links a:hover{background:rgba(255,255,255,0.16);}
+  footer{padding:28px 0 40px;text-align:center;color:var(--ink-soft);font-size:13px;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:880px){
+    nav ul{display:none;}
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .project-grid{grid-template-columns:1fr;}
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .contact-card{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width:520px){
+    section{padding:60px 0;}
+    .skills-grid{grid-template-columns:1fr;}
+    .kpi-grid{grid-template-columns:1fr 1fr;}
+    .contact-card{padding:36px 26px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .card{transition:none;opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#" class="logo"><span class="mark">AJ</span> Aditya Jhajhra</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <!-- TODO: replace with your actual resume PDF link -->
+      <a class="btn ghost" href="#" target="_blank" rel="noopener">Resume</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- ---------- HERO ---------- -->
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">// Data Analyst · Gurgaon, India</span>
+        <h1>Aditya Jhajhra<span class="role">Analytics that survives a stakeholder meeting.</span></h1>
+        <p class="sub">Final-year B.Tech CSE (Data Science) student at UPES Dehradun. I build BI dashboards, diagnostics, and data pipelines grounded in real business questions — not just clean charts.</p>
+        <div class="hero-cta">
+          <a class="btn" href="#work">See the work ↓</a>
+          <!-- TODO: replace with your GitHub profile URL -->
+          <a class="btn ghost" href="#" target="_blank" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-head">
+          <span class="title mono">portfolio.stats</span>
+          <div class="kpi-dots"><i></i><i></i><i></i></div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-tile"><div class="num">2</div><div class="label">Internships — IBM, SRF Foundation</div></div>
+          <div class="kpi-tile"><div class="num">4</div><div class="label">Dashboard pages shipped with DAX</div></div>
+          <div class="kpi-tile"><div class="num">1</div><div class="label">Azure DP-100 certification</div></div>
+          <div class="kpi-tile"><div class="num">3+</div><div class="label">Analytics &amp; pipeline projects</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap tool-strip">
+      <span class="label">Toolkit</span>
+      <span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Power BI</span>
+      <span class="chip">Tableau</span><span class="chip">Azure ML</span><span class="chip">PySpark</span>
+      <span class="chip">DAX</span><span class="chip">EDA</span>
+    </div>
+  </section>
+
+  <!-- ---------- WORK ---------- -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">// Selected work</span>
+        <h2>Three ways I've turned raw data into a decision</h2>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="card" data-reveal>
+          <div class="card-bar indigo"></div>
+          <div class="card-body">
+            <span class="tag indigo">Consulting Analytics</span>
+            <h3>Profitability Leakage Diagnostic</h3>
+            <p class="desc">Reframed the Global Superstore dataset as a margin-leakage investigation, built the way a consulting team would scope it before touching data.</p>
+            <ul class="card-stats">
+              <li>Stakeholder &amp; process maps drafted first</li>
+              <li>KPI dictionary defining every metric used</li>
+              <li>Power BI requirements + UAT criteria written</li>
+            </ul>
+            <div class="card-chips">
+              <span class="chip">Python</span><span class="chip">Power BI</span><span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <!-- TODO: replace # with your repo link -->
+            <a href="#" target="_blank" rel="noopener">↗ Code</a>
+            <a href="#" target="_blank" rel="noopener">↗ Case study</a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="card-bar teal"></div>
+          <div class="card-body">
+            <span class="tag teal">BI Dashboard</span>
+            <h3>Customer Retention Analytics Dashboard</h3>
+            <p class="desc">A four-page Power BI dashboard diagnosing churn drivers in the Telco Customer Churn dataset, built end-to-end in a five-day sprint.</p>
+            <ul class="card-stats">
+              <li>Custom DAX measures for cohort &amp; tenure views</li>
+              <li>Executive summary page for non-technical readers</li>
+              <li>Segment-level churn driver breakdown</li>
+            </ul>
+            <div class="card-chips">
+              <span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank" rel="noopener">↗ Code</a>
+            <a href="#" target="_blank" rel="noopener">↗ Live dashboard</a>
+          </div>
+        </article>
+
+        <article class="card" data-reveal>
+          <div class="card-bar amber"></div>
+          <div class="card-body">
+            <span class="tag amber">Data Engineering</span>
+            <h3>Bronze → Silver → Gold Pipeline</h3>
+            <p class="desc">A PySpark medallion-architecture pipeline that cleans and models the Telco Churn dataset in progressive layers for downstream analytics.</p>
+            <ul class="card-stats">
+              <li>Bronze / Silver / Gold layer design</li>
+              <li>PySpark transformations &amp; schema handling</li>
+              <li>Local Spark environment set up from scratch</li>
+            </ul>
+            <div class="card-chips">
+              <span class="chip">PySpark</span><span class="chip">Python</span><span class="chip">Spark</span>
+            </div>
+          </div>
+          <div class="card-links">
+            <a href="#" target="_blank" rel="noopener">↗ Code</a>
+            <a href="#" target="_blank" rel="noopener">↗ Notes</a>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="earlier-note"><strong>Earlier work:</strong> a fraud-detection model and CareerPath AI, an NLP-based career guidance tool. Details on request or on GitHub.</p>
+    </div>
+  </section>
+
+  <!-- ---------- SKILLS ---------- -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">// Toolkit</span>
+        <h2>What I reach for, grouped by job</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <span class="g-title">Languages &amp; Query</span>
+          <span class="chip">Python</span><span class="chip">SQL</span>
+        </div>
+        <div class="skill-group">
+          <span class="g-title">BI &amp; Visualization</span>
+          <span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">DAX</span>
+        </div>
+        <div class="skill-group">
+          <span class="g-title">ML &amp; Cloud</span>
+          <span class="chip">Azure ML</span><span class="chip">DP-100</span><span class="chip">AutoML</span>
+        </div>
+        <div class="skill-group">
+          <span class="g-title">Analysis</span>
+          <span class="chip">EDA</span><span class="chip">Fraud Analytics</span><span class="chip">NLP</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- EXPERIENCE ---------- -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">// Experience</span>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-org">IBM</div>
+          <div class="tl-role">Data Science Intern · Remote</div>
+          <p>Hands-on data science internship applying analysis and modeling skills in a remote, enterprise setting.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-org">SRF Foundation</div>
+          <div class="tl-role">Project Leadership Intern · Gurgaon</div>
+          <p>Led a project workstream end-to-end, building the coordination and stakeholder-facing skills that now shape how I scope analytics work.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-org">UPES Dehradun</div>
+          <div class="tl-role">B.Tech CSE, Data Science Specialization · Expected 2026</div>
+          <p>Final-year coursework and independent projects centered on statistical analysis, machine learning, and applied analytics.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------- CONTACT ---------- -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-card">
+        <div>
+          <h2>Let's talk data.</h2>
+          <p>Open to Data Analyst and Data Science roles. Reach out if you'd like to see the full case studies or talk through any of the projects above.</p>
+        </div>
+        <div class="contact-links">
+          <!-- TODO: replace with your real email -->
+          <a href="mailto:your.email@example.com">✉ Email</a>
+          <!-- TODO: replace with your LinkedIn URL -->
+          <a href="#" target="_blank" rel="noopener">in LinkedIn</a>
+          <!-- TODO: replace with your GitHub URL -->
+          <a href="#" target="_blank" rel="noopener">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Built &amp; maintained by Aditya Jhajhra · Updated 2026</div>
+</footer>
+
+<script>
+  // Scroll-reveal for project cards (skipped entirely under reduced-motion)
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = document.querySelectorAll('[data-reveal]');
+  if (prefersReduced) {
+    cards.forEach(c => c.classList.add('in'));
+  } else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('in'), i * 90);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    cards.forEach(c => io.observe(c));
+  } else {
+    cards.forEach(c => c.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
